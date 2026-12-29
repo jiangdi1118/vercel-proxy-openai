@@ -21,6 +21,9 @@ module.exports = (req, res) => {
     if (req.url.startsWith('/anthropic')) {
         target = 'https://api.anthropic.com'
     }
+    if (req.url.startsWith('/meta')) {
+        target = 'https://api.meta.ai'
+    }
     // 创建代理对象并转发请求
     createProxyMiddleware({
         target,
@@ -31,7 +34,8 @@ module.exports = (req, res) => {
             '^/openai/': '/',
             '^/brave/': '/',
             '^/okx/': '/',
-            '^/anthropic/': '/'
+            '^/anthropic/': '/',
+            '^/meta/': '/'
         }
     })(req, res)
 }
