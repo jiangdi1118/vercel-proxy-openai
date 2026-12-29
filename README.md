@@ -15,7 +15,9 @@
 | openapi.itlol.cn | https://api.openai.com |
 | braveapi.itlol.cn | https://api.search.brave.com |
 | anthropicapi.itlol.cn | https://api.anthropic.com |
+| okxapi.itlol.cn | https://www.okx.com |
 | gmoapi.itlol.cn | https://api.coin.z.com |
+| metaapi.itlol.cn | https://api.meta.ai |
 
 - **OpenAI API**：将 "api.openai.com" 换成你的自定义域名，例如
 
@@ -38,6 +40,15 @@
     const url = `https://${host}/v1/messages`
     ```
 
+- **Meta Model API**：将 "api.meta.ai" 换成你的 Meta 代理域名，路径仍使用 `/v1`，例如
+
+    ```javascript
+    const host = 'metaapi.itlol.cn'  // 或你的 Meta 代理域名
+    const url = `https://${host}/v1/chat/completions`
+    ```
+
+    OpenAI SDK 的 `base_url` 设为 `https://metaapi.itlol.cn/v1`。Anthropic SDK 的 `base_url` 设为 `https://metaapi.itlol.cn`（SDK 会自行追加 `/v1/messages`）。
+
 - 在其他 chatgpt 项目中，可以将变量 "OPENAI_API_BASE_URL" 设置为你的 OpenAI 代理域名
 
 ## 要求
@@ -57,7 +68,7 @@
 ![Vercel create](doc/2023-04-11-21-42-47.png)
 4. 接着等十几秒钟就创建好项目了，接下来进入仪表盘
 ![Vercel dashboard](doc/2023-04-11-21-42-57.png)
-5. 进入到项目里之后，依次点击 Settings -> Domains，然后添加你的域名。若需同时使用多个代理，请为每个代理分别添加域名（例如 openapi.itlol.cn、braveapi.itlol.cn、anthropicapi.itlol.cn、gmoapi.itlol.cn）。添加的域名类型有两种，一种是一级域名(xxxx.com)和二级域名(openai.xxxx.com)，我个人推荐使用二级域名，因为一级域名一般用来做网站展示用，只能有一个，而二级域名可以有无限个（只要你有一个域名就可以自己创建无限个二级域名）
+5. 进入到项目里之后，依次点击 Settings -> Domains，然后添加你的域名。若需同时使用多个代理，请为每个代理分别添加域名（例如 openapi.itlol.cn、braveapi.itlol.cn、anthropicapi.itlol.cn、okxapi.itlol.cn、gmoapi.itlol.cn、metaapi.itlol.cn）。添加的域名类型有两种，一种是一级域名(xxxx.com)和二级域名(openai.xxxx.com)，我个人推荐使用二级域名，因为一级域名一般用来做网站展示用，只能有一个，而二级域名可以有无限个（只要你有一个域名就可以自己创建无限个二级域名）
 ![Vercel domains](doc/2023-04-11-21-45-47.png)
 6. 添加域名有三种方式，这里我们选第三种，因为简单
 ![Add Domain](doc/2023-04-11-21-47-17.png)
